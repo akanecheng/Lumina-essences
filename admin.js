@@ -1,11 +1,5 @@
 
-import {
-  auth,
-  signOut,
-  db,
-  collection,
-  getDocs
-} from "./firebase.js";
+import { auth, signOut } from "./firebase.js";
 
 import {
   onAuthStateChanged
@@ -16,63 +10,35 @@ const administradores = [
   "polyanadesn02@gmail.com"
 ];
 
-const usuario = document.getElementById("usuario");
-const aviso = document.getElementById("aviso");
+const logoutButton = document.getElementById("logoutButton");
 
-onAuthStateChanged(auth, async (user) => {
-  if (!user) {
+onAuthStateChanged(auth, (usuario) => {
+  if (!usuario) {
     window.location.replace("login.html");
     return;
   }
 
-  const email = user.email?.toLowerCase();
+  const email = usuario.email?.toLowerCase();
 
-  if (!user.emailVerified || !administradores.includes(email)) {
-    await signOut(auth);
-    window.location.replace("login.html");
-    return;
-  }
-
-  usuario.textContent = email;
-
-  await carregarResumo();
-});
-
-async function carregarResumo() {
-  try {
-    const [produtos, categorias, pedidos] = await Promise.all([
-      getDocs(collection(db, "produtos")),
-      getDocs(collection(db, "categorias")),
-      getDocs(collection(db, "pedidos"))
-    ]);
-
-    document.getElementById("totalProdutos").textContent =
-      produtos.size;
-
-    document.getElementById("totalCategorias").textContent =
-      categorias.size;
-
-    document.getElementById("totalPedidos").textContent =
-      pedidos.size;
-
-  } catch (erro) {
-    console.error("Erro ao carregar resumo:", erro);
-
-    aviso.textContent =
-      "Não foi possível carregar os dados. Confira as regras do Firestore.";
-  }
-}
-
-document.getElementById("sair").addEventListener("click", async () => {
-  try {
-    await signOut(auth);
-    window.location.replace("login.html");
-  } catch (erro) {
-    aviso.textContent = "Não foi possível sair da conta.";
-    console.error(erro);
+  if (
+    !usuario.emailVerified ||
+    !administradores.includes(email)
+  ) {
+    signOut(auth).finally(() => {
+      window.location.replace("login.html");
+    });
   }
 });
 
-document.getElementById("menu").addEventListener("click", () => {
-  document.getElementById("sidebar").classList.toggle("open");
+logoutButton.addEventListener("click", async () => {
+  logoutButton.disabled = true;
+
+  try {
+    await signOut(auth);
+    window.location.replace("login.html");
+  } catch (error) {
+    console.error("Erro ao sair:", error);
+    alert("Não foi possível sair da conta. Tente novamente.");
+    logoutButton.disabled = false;
+  }
 });

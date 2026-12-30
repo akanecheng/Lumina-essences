@@ -41,11 +41,13 @@ botao.addEventListener("click", async () => {
 
     window.location.href = "admin.html";
 
-  } catch (erro) {
-    console.error("Erro no login:", erro);
+} catch (erro) {
+  console.error("Erro no login:", erro);
 
-    mensagem.textContent =
-      "Não foi possível entrar. Tente novamente.";
+  mensagem.style.color = "#a33";
+
+  mensagem.textContent =
+    `Erro: ${erro.code || "desconhecido"} - ${erro.message}`;
 
   } finally {
     botao.disabled = false;

@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#382316">
+
+  <title>Lumina Essences | Saboaria Artesanal</title>
+  <meta name="description" content="Conheça a Lumina Essences. Produtos artesanais para cuidado, beleza e bem-estar.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+<a href="index.html" class="logo" id="logo">
+  <img
+    src="logo.jpg"
+    class="logo-image"
+    alt="Lumina Essences"
+  >
+</a>
+
+    <div class="nav-actions">
+      <a href="carrinho.html" class="cart-button" aria-label="Carrinho">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 3h2l2.4 12.5a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 7H6"/>
+          <circle cx="10" cy="21" r="1"/>
+          <circle cx="19" cy="21" r="1"/>
+        </svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </a>
+
+      <button class="menu-button" id="menuButton"
+        aria-label="Abrir menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MENU -->
+  <div class="menu-overlay" id="menuOverlay"></div>
+
+  <nav class="side-menu" id="sideMenu">
+    <div class="menu-header">
+      <span>MENU</span>
+      <button id="closeMenu" aria-label="Fechar menu">×</button>
+    </div>
+
+    <a href="index.html">Início</a>
+    <a href="produtos.html">Produtos</a>
+<div class="menu-category-group">
+  <button
+    type="button"
+    class="menu-category-toggle"
+    id="menuCategoryToggle"
+    aria-expanded="false"
+  >
+    <span>Categorias</span>
+    <span class="menu-category-arrow">⌄</span>
+  </button>
+
+  <div class="menu-categories" id="menuCategories" hidden>
+    <!-- Categorias carregadas pelo Firebase -->
+  </div>
+</div>
+
+    <a href="#sobre">Sobre</a>
+    <a href="#contato">Contatos</a>
+
+    <div class="menu-bottom">
+      <span>Lumina Essences</span>
+      <small>Beleza natural em cada detalhe.</small>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- BANNER -->
+    <section class="hero" id="inicio">
+      <div class="hero-image" id="heroImage"></div>
+      <div class="hero-content">
+        <span class="eyebrow" id="heroSubtitle">
+          CUIDADO • BELEZA • BEM-ESTAR
+        </span>
+
+        <h1 id="heroTitle">Um cuidado especial<br>em cada detalhe.</h1>
+
+        <p id="heroDescription">
+          Descubra uma experiência de cuidado feita com carinho.
+        </p>
+
+        <a href="produtos.html" class="primary-button">
+          Conheça nossos produtos
+        </a>
+      </div>
+    </section>
+    
+    
+    
+<section class="categories-section">
+
+  <div class="categories-heading">
+    <span>CATEGORIAS</span>
+    <h2>Encontre o que procura</h2>
+  </div>
+
+  <div id="categoriesGrid" class="categories-grid">
+    <p>Carregando categorias...</p>
+  </div>
+
+</section>
+
+
+    <!-- CATEGORIAS -->
+    <section class="categories section" id="categorias">
+      <div class="section-heading">
+        <span class="eyebrow">DESCUBRA A LUMINA</span>
+        <h2>Explore por categoria</h2>
+        <p>Encontre seus produtos favoritos.</p>
+      </div>
+
+      <div class="category-grid" id="categoryGrid">
+        <div class="loading-message">Carregando categorias...</div>
+      </div>
+    </section>
+
+    <!-- DESTAQUES -->
+
+<section class="featured-section" id="featuredSection">
+
+  <div class="featured-heading">
+    <span class="featured-eyebrow">ESCOLHAS ESPECIAIS</span>
+    <h2>Nossos destaques</h2>
+    <p>Uma seleção especial para tornar seus momentos ainda mais especiais.</p>
+  </div>
+
+  <div class="featured-grid" id="featuredGrid">
+    <p>Carregando nossa seleção...</p>
+  </div>
+
+  <div class="featured-footer">
+    <a href="produtos.html">Explorar todo o catálogo →</a>
+  </div>
+
+</section>
+
+<script type="module" src="vitrine.js"></script>
+
+    <!-- SOBRE -->
+    <section class="about section" id="sobre">
+      <div class="about-image" id="aboutImage">
+        <div class="about-placeholder">Lumina Essences</div>
+      </div>
+
+      <div class="about-content">
+        <span class="eyebrow">NOSSA ESSÊNCIA</span>
+        <h2>Sobre a Lumina</h2>
+
+        <p id="aboutText">
+          A Lumina Essences nasceu para transformar pequenos momentos
+          de cuidado em experiências especiais.
+        </p>
+
+        <a href="sobre.html" class="text-link">
+          Conheça nossa história →
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="contato">
+    <div class="footer-main">
+
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo">Lumina Essences</a>
+        <p id="footerDescription">
+          Beleza, cuidado e carinho em cada detalhe.
+        </p>
+      </div>
+
+      <div class="footer-column">
+        <h3>Navegação</h3>
+        <a href="index.html">Início</a>
+        <a href="produtos.html">Produtos</a>
+        <a href="#categorias">Categorias</a>
+        <a href="sobre.html">Sobre nós</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>Atendimento</h3>
+        <a href="#" id="whatsappLink" target="_blank" rel="noopener noreferrer">
+          WhatsApp
+        </a>
+        <a href="#" id="instagramLink" target="_blank" rel="noopener noreferrer">
+          Instagram
+        </a>
+        <a href="#" id="emailLink">E-mail</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>
+        © <span id="currentYear"></span> Lumina Essences.
+        Todos os direitos reservados.
+      </p>
+      <span>Feito com carinho.</span>
+    </div>
+  </footer>
+
+  
+<script type="module" src="categorias-home.js"></script>
+
+<script type="module" src="vitrine.js"></script>
+
+<script type="module" src="app.js"></script>
+
+<script type="module" src="categorias-home.js"></script>
+
+<script src="menu.js" defer></script>
+
+</body>
+</html>
+</body>
+</html>

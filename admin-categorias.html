@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#382316">
+  <title>Gerenciar categorias | Lumina Essences</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="admin-categorias.css">
+  <script type="module" src="admin-categorias.js"></script>
+</head>
+
+<body>
+
+  <header class="topbar">
+    <a href="admin.html" class="back-link">← Painel administrativo</a>
+    <span class="brand">Lumina <strong>Essences</strong></span>
+    <button id="logoutBtn" class="logout-btn">Sair</button>
+  </header>
+
+  <main class="container">
+
+    <section class="page-heading">
+      <div>
+        <span class="eyebrow">PAINEL DA LOJA</span>
+        <h1>Gerenciar categorias</h1>
+        <p>Organize os produtos e as categorias exibidas na loja.</p>
+      </div>
+
+      <button id="newCategoryBtn" class="primary-btn">
+        + Nova categoria
+      </button>
+    </section>
+
+    <section class="stats">
+      <article class="stat-card">
+        <span>Total de categorias</span>
+        <strong id="totalCategories">0</strong>
+      </article>
+
+      <article class="stat-card">
+        <span>Categorias ativas</span>
+        <strong id="activeCategories">0</strong>
+      </article>
+
+      <article class="stat-card">
+        <span>Produtos vinculados</span>
+        <strong id="linkedProducts">0</strong>
+      </article>
+    </section>
+
+    <section class="catalog-section">
+
+      <div class="catalog-heading">
+        <div>
+          <h2>Categorias da loja</h2>
+          <p>Gerencie os grupos do catálogo.</p>
+        </div>
+
+        <button id="refreshBtn" class="secondary-btn">
+          ↻ Atualizar
+        </button>
+      </div>
+
+      <div class="filters">
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Buscar categoria..."
+        >
+
+        <select id="statusFilter">
+          <option value="todos">Todas as categorias</option>
+          <option value="ativas">Somente ativas</option>
+          <option value="inativas">Somente inativas</option>
+        </select>
+      </div>
+
+      <div id="loading" class="feedback">
+        Carregando categorias...
+      </div>
+
+      <div id="emptyState" class="empty-state" hidden>
+        <span>✧</span>
+        <h3>Nenhuma categoria encontrada</h3>
+        <p>Crie sua primeira categoria para começar a organizar a loja.</p>
+      </div>
+
+      <div id="categoryList" class="category-list"></div>
+
+    </section>
+
+  </main>
+
+  <!-- MODAL -->
+
+  <div id="categoryModal" class="modal" aria-hidden="true">
+
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+
+    <section class="modal-content" role="dialog" aria-modal="true">
+
+      <div class="modal-heading">
+        <div>
+          <span class="eyebrow">CATÁLOGO LUMINA</span>
+          <h2 id="formTitle">Nova categoria</h2>
+        </div>
+
+        <button id="closeModalBtn" class="close-btn" aria-label="Fechar">
+          ×
+        </button>
+      </div>
+
+      <form id="categoryForm">
+
+        <div class="form-section">
+
+          <h3>Informações da categoria</h3>
+
+          <label for="categoryName">Nome da categoria *</label>
+          <input
+            id="categoryName"
+            maxlength="60"
+            required
+            placeholder="Ex.: Sabonetes artesanais"
+          >
+
+          <label for="categoryDescription">Descrição</label>
+          <textarea
+            id="categoryDescription"
+            rows="4"
+            maxlength="300"
+            placeholder="Descreva brevemente esta categoria..."
+          ></textarea>
+
+          <label for="categoryOrder">Ordem de exibição</label>
+          <input
+            id="categoryOrder"
+            type="number"
+            min="0"
+            step="1"
+            value="0"
+          >
+
+          <small class="hint">
+            Categorias com números menores aparecem primeiro.
+          </small>
+
+        </div>
+
+        <div class="form-section">
+
+          <h3>Imagem da categoria</h3>
+
+          <p class="section-description">
+            Escolha uma imagem quadrada para representar a categoria na loja.
+          </p>
+
+          <label for="categoryImage" class="upload-area">
+            <span class="upload-icon">＋</span>
+            <strong>Selecionar imagem</strong>
+            <span>JPG, PNG ou WebP · até 5 MB</span>
+          </label>
+
+          <input
+            id="categoryImage"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            hidden
+          >
+
+          <div id="imagePreview" class="image-preview"></div>
+
+        </div>
+
+        <div class="form-section">
+
+          <h3>Visibilidade</h3>
+
+          <label class="check-option">
+            <input id="categoryActive" type="checkbox" checked>
+
+            <span>
+              <strong>Categoria ativa</strong>
+              <small>
+                Permite que ela apareça na loja e seja associada aos produtos.
+              </small>
+            </span>
+          </label>
+
+        </div>
+
+        <div id="formMessage" class="form-message" role="status"></div>
+
+        <div class="form-actions">
+          <button type="button" id="cancelBtn" class="secondary-btn">
+            Cancelar
+          </button>
+
+          <button type="submit" id="saveBtn" class="primary-btn">
+            Salvar categoria
+          </button>
+        </div>
+
+      </form>
+
+    </section>
+
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+</body>
+</html>

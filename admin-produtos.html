@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#382316">
+  <title>Gerenciar produtos | Lumina Essences</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="admin-produtos.css">
+  <script type="module" src="admin-produtos.js"></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="admin.html" class="back-link">← Painel administrativo</a>
+    <span class="brand">Lumina <strong>Essences</strong></span>
+    <button id="logoutBtn" class="logout-btn">Sair</button>
+  </header>
+
+  <main class="container">
+
+    <section class="page-heading">
+      <div>
+        <span class="eyebrow">PAINEL DA LOJA</span>
+        <h1>Gerenciar produtos</h1>
+        <p>Cadastre e organize os produtos do catálogo da Lumina.</p>
+      </div>
+      <button id="newProductBtn" class="primary-btn">+ Novo produto</button>
+    </section>
+
+    <section class="stats">
+      <article class="stat-card">
+        <span>Total de produtos</span>
+        <strong id="totalProducts">0</strong>
+      </article>
+      <article class="stat-card">
+        <span>Ativos na loja</span>
+        <strong id="activeProducts">0</strong>
+      </article>
+      <article class="stat-card">
+        <span>Em destaque</span>
+        <strong id="featuredProducts">0</strong>
+      </article>
+    </section>
+
+    <section class="catalog-section">
+      <div class="catalog-heading">
+        <div>
+          <h2>Catálogo</h2>
+          <p>Os produtos cadastrados no banco de dados.</p>
+        </div>
+        <button id="refreshBtn" class="secondary-btn">↻ Atualizar</button>
+      </div>
+
+      <div class="filters">
+        <input id="searchInput" type="search" placeholder="Buscar produto...">
+
+        <select id="statusFilter">
+          <option value="todos">Todos os produtos</option>
+          <option value="ativos">Somente ativos</option>
+          <option value="inativos">Somente inativos</option>
+          <option value="destaques">Em destaque</option>
+        </select>
+      </div>
+
+      <div id="loading" class="feedback">Carregando produtos...</div>
+      <div id="emptyState" class="empty-state" hidden>
+        <span>✧</span>
+        <h3>Nenhum produto encontrado</h3>
+        <p>Cadastre seu primeiro produto para começar a montar o catálogo.</p>
+      </div>
+
+      <div id="productList" class="product-list"></div>
+    </section>
+
+  </main>
+
+  <div id="productModal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+
+    <section class="modal-content" role="dialog" aria-modal="true" aria-labelledby="formTitle">
+      <div class="modal-heading">
+        <div>
+          <span class="eyebrow">CATÁLOGO LUMINA</span>
+          <h2 id="formTitle">Novo produto</h2>
+        </div>
+        <button id="closeModalBtn" class="close-btn" aria-label="Fechar">×</button>
+      </div>
+
+      <form id="productForm">
+
+        <div class="form-section">
+          <h3>Informações principais</h3>
+
+          <label for="productName">Nome do produto *</label>
+          <input id="productName" required maxlength="100" placeholder="Ex.: Sabonete artesanal de lavanda">
+
+          <label for="productShortDescription">Descrição curta</label>
+          <input id="productShortDescription" maxlength="180" placeholder="Uma breve apresentação do produto">
+
+          <label for="productDescription">Descrição completa *</label>
+          <textarea id="productDescription" required rows="5" placeholder="Conte os detalhes, características e benefícios do produto..."></textarea>
+
+          <label for="productCategory">Categoria</label>
+          <select id="productCategory">
+            <option value="">Sem categoria</option>
+          </select>
+          <small class="field-hint">As categorias serão carregadas do cadastro de categorias.</small>
+        </div>
+
+        <div class="form-section">
+          <h3>Preço e estoque</h3>
+
+          <div class="form-grid">
+            <div>
+              <label for="productPrice">Preço (R$) *</label>
+              <input id="productPrice" type="number" min="0" step="0.01" required placeholder="0,00">
+            </div>
+            <div>
+              <label for="productOldPrice">Preço anterior (R$)</label>
+              <input id="productOldPrice" type="number" min="0" step="0.01" placeholder="Opcional">
+            </div>
+            <div>
+              <label for="productStock">Estoque</label>
+              <input id="productStock" type="number" min="0" step="1" value="0">
+            </div>
+            <div>
+              <label for="productSku">Código / SKU</label>
+              <input id="productSku" maxlength="40" placeholder="Opcional">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>Fotos do produto</h3>
+          <p class="section-description">Envie até cinco imagens. A primeira será usada como foto principal.</p>
+
+          <label for="productImages" class="upload-area">
+            <span class="upload-icon">＋</span>
+            <strong>Selecionar imagens</strong>
+            <span>JPG, PNG ou WebP · até 5 MB por imagem</span>
+          </label>
+          <input id="productImages" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+
+          <div id="imagePreview" class="image-preview"></div>
+          <small id="imageHint" class="field-hint">Você também pode editar o produto sem enviar novas fotos.</small>
+        </div>
+
+        <div class="form-section">
+          <h3>Exibição na loja</h3>
+
+          <label class="check-option">
+            <input id="productActive" type="checkbox" checked>
+            <span>
+              <strong>Produto ativo</strong>
+              <small>Permite que o produto apareça no catálogo público.</small>
+            </span>
+          </label>
+
+          <label class="check-option">
+            <input id="productFeatured" type="checkbox">
+            <span>
+              <strong>Produto em destaque</strong>
+              <small>Permite selecionar este produto para a vitrine inicial.</small>
+            </span>
+          </label>
+        </div>
+
+        <div id="formMessage" class="form-message" role="status"></div>
+
+        <div class="form-actions">
+          <button type="button" id="cancelBtn" class="secondary-btn">Cancelar</button>
+          <button type="submit" id="saveBtn" class="primary-btn">Salvar produto</button>
+        </div>
+
+      </form>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+</body>
+</html>

@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Produto | Lumina Essences</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="catalogo.css">
+</head>
+
+<body>
+
+<header class="store-header">
+  <a href="index.html" class="store-logo">
+    Lumina <span>Essences</span>
+  </a>
+
+  <nav class="store-navigation">
+    <a href="index.html">Início</a>
+    <a href="produtos.html" class="active">Produtos</a>
+    <a href="index.html#sobre">Sobre</a>
+    <a href="index.html#contatos">Contatos</a>
+  </nav>
+
+  <a href="carrinho.html" class="cart-link">
+    ♧ <span>Carrinho</span>
+  </a>
+</header>
+
+<main class="detail-container">
+
+  <div class="breadcrumbs">
+    <a href="index.html">Início</a>
+    <span>/</span>
+    <a href="produtos.html">Produtos</a>
+    <span>/</span>
+    <span id="breadcrumbName">Produto</span>
+  </div>
+
+  <div id="productLoading" class="catalog-message">
+    Carregando produto...
+  </div>
+
+  <section id="productDetail" class="product-detail" hidden>
+
+    <div class="detail-gallery">
+
+      <div class="main-image-container">
+        <img id="mainImage" src="" alt="">
+      </div>
+
+      <div id="thumbnailGallery" class="thumbnail-gallery"></div>
+
+    </div>
+
+    <div class="detail-information">
+
+      <span id="detailCategory" class="detail-category"></span>
+
+      <h1 id="detailName"></h1>
+
+      <p id="detailShortDescription" class="detail-short"></p>
+
+      <div class="detail-prices">
+        <span id="oldPrice" class="old-price" hidden></span>
+        <strong id="detailPrice"></strong>
+        <span id="discountBadge" class="discount-badge" hidden></span>
+      </div>
+
+      <div class="detail-stock" id="stockStatus"></div>
+
+      <div class="detail-description">
+        <h2>Sobre o produto</h2>
+        <p id="detailDescription"></p>
+      </div>
+
+      <div class="quantity-area">
+        <label for="quantity">Quantidade</label>
+
+        <div class="quantity-control">
+          <button type="button" id="decreaseQuantity">−</button>
+          <input id="quantity" type="number" value="1" min="1" max="99">
+          <button type="button" id="increaseQuantity">+</button>
+        </div>
+      </div>
+
+      <button id="addToCart" class="add-cart-btn">
+        Adicionar ao carrinho
+      </button>
+
+      <p id="cartMessage" class="cart-message"></p>
+
+      <div class="detail-notes">
+        <p>♡ Cuidado artesanal</p>
+        <p>♡ Produtos preparados com carinho</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="specificationsSection" class="specifications-section" hidden>
+    <span class="eyebrow">DETALHES</span>
+    <h2>Especificações do produto</h2>
+    <div id="specificationsGrid" class="specifications-grid"></div>
+  </section>
+
+  <section class="related-section">
+    <div>
+      <span class="eyebrow">CONTINUE EXPLORANDO</span>
+      <h2>Conheça nossa coleção</h2>
+    </div>
+
+    <a href="produtos.html">Ver todos os produtos →</a>
+  </section>
+
+  <div id="notFound" class="empty-state" hidden>
+    <span>♡</span>
+    <h2>Produto não encontrado</h2>
+    <p>Este produto pode ter sido removido ou estar indisponível.</p>
+    <a href="produtos.html">Voltar ao catálogo</a>
+  </div>
+
+</main>
+
+<footer class="store-footer">
+  <a href="index.html" class="footer-logo">
+    Lumina Essences
+  </a>
+
+  <p>Beleza natural, cuidado artesanal.</p>
+
+  <div class="footer-links">
+    <a href="index.html">Início</a>
+    <a href="index.html#sobre">Sobre</a>
+    <a href="index.html#contatos">Contato</a>
+  </div>
+
+  <small>
+    © <span id="currentYear"></span> Lumina Essences.
+    Todos os direitos reservados.
+  </small>
+</footer>
+
+<script type="module" src="produto-detalhe.js"></script>
+
+</body>
+</html>

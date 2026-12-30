@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inicialização | Lumina Essences</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5e6d5;
+      color: #382316;
+      padding: 30px 20px;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    button {
+      background: #382316;
+      color: white;
+      border: 0;
+      padding: 15px 22px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    #resultado {
+      margin-top: 25px;
+      line-height: 1.8;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Lumina Essences</h1>
+  <h2>Inicialização do banco de dados</h2>
+
+  <p>
+    Entre com uma das contas administrativas para
+    preparar os documentos iniciais da loja.
+  </p>
+
+  <button id="iniciar">Entrar e inicializar</button>
+
+  <div id="resultado" aria-live="polite"></div>
+
+  <script type="module">
+    import {
+      db,
+      auth,
+      googleProvider,
+      signInWithPopup,
+      signOut,
+      doc,
+      getDoc,
+      setDoc,
+      serverTimestamp
+    } from "./firebase.js";
+
+    const resultado = document.getElementById("resultado");
+    const botao = document.getElementById("iniciar");
+
+    const administradores = [
+      "carolinahenique@gmail.com",
+      "polyanadesn02@gmail.com"
+    ];
+
+    const iniciais = [
+      {
+        colecao: "configuracoes",
+        documento: "loja",
+        dados: {
+          nome: "Lumina Essences",
+          descricaoFooter: "Beleza, cuidado e carinho em cada detalhe.",
+          instagram: "",
+          whatsapp: "",
+          email: "",
+          logo: "",
+          banner: "",
+          bannerTitulo: "Um cuidado especial em cada detalhe.",
+          bannerSubtitulo: "CUIDADO • BELEZA • BEM-ESTAR",
+          bannerDescricao: "Descubra uma experiência de cuidado feita com carinho."
+        }
+      },
+      {
+        colecao: "paginas",
+        documento: "sobre",
+        dados: {
+          titulo: "Sobre a Lumina",
+          texto: "A Lumina Essences nasceu para transformar pequenos momentos de cuidado em experiências especiais.",
+          imagem: "",
+          atualizadoEm: serverTimestamp()
+        }
+      },
+      {
+        colecao: "vitrine",
+        documento: "destaques",
+        dados: {
+          produtoIds: [],
+          limite: 9,
+          atualizadoEm: serverTimestamp()
+        }
+      }
+    ];
+
+    botao.addEventListener("click", async () => {
+      botao.disabled = true;
+      resultado.textContent = "Autenticando...";
+
+      try {
+        const login = await signInWithPopup(auth, googleProvider);
+        const usuario = login.user;
+        const email = (usuario.email || "").toLowerCase();
+
+        if (
+          !usuario.emailVerified ||
+          !administradores.includes(email)
+        ) {
+          await signOut(auth);
+          throw new Error("Esta conta não possui autorização administrativa.");
+        }
+
+        resultado.textContent =
+          "Acesso autorizado: " + email + "\nPreparando documentos...";
+
+        for (const item of iniciais) {
+          const referencia = doc(
+            db,
+            item.colecao,
+            item.documento
+          );
+
+          const existente = await getDoc(referencia);
+
+          await setDoc(
+            referencia,
+            {
+              ...item.dados,
+              criadoEm: existente.exists()
+                ? existente.data().criadoEm || serverTimestamp()
+                : serverTimestamp()
+            },
+            { merge: true }
+          );
+
+          resultado.textContent +=
+            "\n✓ " + item.colecao + "/" + item.documento;
+        }
+
+        resultado.textContent +=
+          "\n\nInicialização concluída com sucesso!";
+
+      } catch (erro) {
+        console.error(erro);
+        resultado.textContent =
+          "Não foi possível concluir:\n" + erro.message;
+      } finally {
+        botao.disabled = false;
+      }
+    });
+  </script>
+
+</body>
+</html>

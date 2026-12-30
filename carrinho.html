@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#382316">
+  <title>Meu carrinho | Lumina Essences</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="catalogo.css">
+  <link rel="stylesheet" href="carrinho.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <a href="index.html" class="brand">Lumina <span>Essences</span></a>
+
+      <a href="carrinho.html" class="cart-link active" aria-label="Carrinho">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 3h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6"/>
+          <circle cx="10" cy="20" r="1"/>
+          <circle cx="18" cy="20" r="1"/>
+        </svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </a>
+    </div>
+
+    <nav class="side-menu" id="sideMenu" aria-hidden="true">
+      <a href="index.html">Início</a>
+      <a href="produtos.html">Produtos</a>
+      <a href="index.html#sobre">Sobre</a>
+      <a href="index.html#contatos">Contatos</a>
+    </nav>
+    <div class="menu-overlay" id="menuOverlay"></div>
+  </header>
+
+  <main class="cart-page">
+    <div class="cart-heading">
+      <p class="eyebrow">SUA SELEÇÃO ESPECIAL</p>
+      <h1>Meu carrinho</h1>
+      <p>Confira seus produtos antes de continuar.</p>
+    </div>
+
+    <div class="cart-layout">
+      <section class="cart-products">
+        <div class="cart-section-heading">
+          <h2>Seus produtos</h2>
+          <span id="itemsLabel">0 itens</span>
+        </div>
+
+        <div id="cartItems" class="cart-items">
+          <div class="cart-loading">Carregando seu carrinho...</div>
+        </div>
+
+        <a href="produtos.html" class="continue-shopping">
+          ← Continuar comprando
+        </a>
+      </section>
+
+      <aside class="cart-summary">
+        <h2>Pedido</h2>
+
+        <div class="summary-line">
+          <span>Subtotal</span>
+          <strong id="subtotal">R$ 0,00</strong>
+        </div>
+
+        <div class="summary-line">
+          <span>Entrega</span>
+          <span class="summary-note">Calculada na próxima etapa</span>
+        </div>
+
+        <div class="summary-divider"></div>
+
+        <div class="summary-total">
+          <span>Total dos produtos</span>
+          <strong id="total">R$ 0,00</strong>
+        </div>
+
+        <button type="button" class="checkout-button" id="checkoutButton" disabled>
+          Finalizar pedido
+        </button>
+
+        <p class="checkout-notice">
+          A finalização de compras estará disponível assim que a etapa segura de pedidos e pagamento for configurada.
+        </p>
+
+        <div class="secure-note">
+          <span aria-hidden="true">♡</span>
+          <p>Produtos artesanais preparados com cuidado.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="currentYear"></span> Lumina Essences. Todos os direitos reservados.</p>
+  </footer>
+
+  <script type="module" src="carrinho.js"></script>
+</body>
+</html>
